@@ -1,0 +1,30 @@
+shop: MegaStore
+categories:
+  - id: 1
+    name: Smartphones
+  - id: 2
+    name: Accessories
+goods:
+  - id: 101
+    category: 1
+    name: iPhone 14
+    price: 89999
+    quantity: 12
+    parameters:
+      color: black
+      memory: 128 GB
+  - id: 102
+    category: 1
+    name: Samsung Galaxy S24
+    price: 79999
+    quantity: 15
+    parameters:
+      color: gray
+      memory: 256 GB
+  - id: 201
+    category: 2
+    name: USB-C Cable
+    price: 1299
+    quantity: 100
+    parameters:
+      length: 1m
