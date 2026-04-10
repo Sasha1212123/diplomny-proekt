@@ -9,12 +9,12 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ('email', 'password', 'role')
+        fields = ("email", "password", "role")
 
     def create(self, validated_data):
-        email = validated_data['email']
-        password = validated_data['password']
-        role = validated_data.get('role', User.Role.CUSTOMER)
+        email = validated_data["email"]
+        password = validated_data["password"]
+        role = validated_data.get("role", User.Role.CUSTOMER)
         user = User.objects.create_user(
             username=email,
             email=email,

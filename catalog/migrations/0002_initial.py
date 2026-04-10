@@ -10,27 +10,35 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('catalog', '0001_initial'),
+        ("catalog", "0001_initial"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='shop',
-            name='owner',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='shops', to=settings.AUTH_USER_MODEL),
+            model_name="shop",
+            name="owner",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="shops",
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
         migrations.AddField(
-            model_name='productinfo',
-            name='shop',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='product_infos', to='catalog.shop'),
+            model_name="productinfo",
+            name="shop",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="product_infos",
+                to="catalog.shop",
+            ),
         ),
         migrations.AlterUniqueTogether(
-            name='productparameter',
-            unique_together={('product_info', 'parameter')},
+            name="productparameter",
+            unique_together={("product_info", "parameter")},
         ),
         migrations.AlterUniqueTogether(
-            name='productinfo',
-            unique_together={('product', 'shop')},
+            name="productinfo",
+            unique_together={("product", "shop")},
         ),
     ]
